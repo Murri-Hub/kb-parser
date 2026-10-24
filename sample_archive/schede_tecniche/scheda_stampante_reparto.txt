@@ -1,0 +1,14 @@
+Scheda tecnica - Stampante multifunzione di reparto
+Data: 08/02/2024
+
+Modello: Meridiana MF-4200 (fittizio)
+Tipo: laser a colori, A4/A3
+Velocità: 35 pagine al minuto
+Risoluzione: 1200 × 1200 dpi — fronte/retro automatico
+Consumo: 0,9 kWh in stampa, 1,2 W in stand-by
+Prezzo di listino: 1.250 € + IVA
+
+Note di installazione
+La stampante va collocata in un ambiente con temperatura tra 10 °C e 32 °C.
+Non è indicata per ambienti polverosi. Il toner originale è l'unico garantito;
+è l'unica opzione supportata dal contratto di assistenza.

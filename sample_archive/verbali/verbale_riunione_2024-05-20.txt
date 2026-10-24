@@ -1,0 +1,28 @@
+Verbale della riunione di coordinamento
+Data: 20 maggio 2024
+Presenti: Rossi (direzione), Bianchi (IT), Verdi (amministrazione), Neri (acquisti)
+
+Ordine del giorno
+1. Stato del progetto di migrazione della posta elettronica
+2. Rinnovo delle licenze software
+3. Piano ferie estive
+
+Punto 1 - Migrazione posta elettronica
+Bianchi riferisce che la migrazione delle prime 40 caselle è stata completata senza
+interruzioni. Le restanti 85 caselle saranno migrate entro il 14 giugno. Si decide di
+mantenere il vecchio server in sola lettura per 60 giorni.
+
+Punto 2 - Licenze software
+Neri presenta tre offerte per il rinnovo. Si sceglie l'offerta con pagamento annuale,
+che consente un risparmio del 12% rispetto al canone mensile.
+
+Punto 3 - Ferie estive
+Verdi ricorda che le richieste vanno inviate entro il 15 giugno. Si concorda che
+almeno due persone per reparto restino in servizio ad agosto.
+
+Azioni
+- Bianchi: calendario definitivo della migrazione entro il 24 maggio.
+- Neri: ordine delle licenze entro il 31 maggio.
+- Verdi: raccolta delle richieste di ferie.
+
+La riunione termina alle 11:45.

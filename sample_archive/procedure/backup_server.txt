@@ -1,0 +1,28 @@
+Titolo: Procedura di backup dei server aziendali
+Data: 12/03/2024
+Autore: Reparto IT - Meridiana Servizi S.r.l.
+
+1. Scopo
+Questa procedura descrive come vengono eseguiti, verificati e ripristinati i backup
+dei server di produzione (file server, database gestionale, posta elettronica).
+
+2. Pianificazione
+Il backup completo viene eseguito ogni domenica alle 02:00. I backup incrementali
+vengono eseguiti ogni notte, dal lunedì al sabato, alle 23:30. Le copie sono
+conservate per 30 giorni sul NAS interno e per 12 mesi nel servizio di archiviazione
+cloud, cifrate con una chiave custodita dal responsabile IT.
+
+3. Verifica
+Ogni lunedì mattina il tecnico di turno controlla il rapporto automatico inviato
+dal sistema di backup. In caso di errore deve aprire un ticket con priorità alta
+e avvisare il responsabile entro un'ora.
+
+4. Ripristino
+Il ripristino di un singolo file può essere richiesto tramite ticket. Il ripristino
+completo di un server richiede l'autorizzazione scritta della direzione.
+Il test di ripristino viene eseguito ogni trimestre e registrato nel verbale
+di verifica.
+
+5. Contatti
+Per urgenze fuori orario chiamare il numero di reperibilità IT indicato nella
+rubrica interna.

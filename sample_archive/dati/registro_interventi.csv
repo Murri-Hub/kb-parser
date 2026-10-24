@@ -1,0 +1,8 @@
+data_intervento,tecnico,reparto,descrizione,durata_minuti
+2024-02-05,Bianchi,Amministrazione,"Sostituzione toner, pulizia testine",25
+2024-02-19,Bianchi,Vendite,"Reinstallazione client VPN, verifica certificato",40
+2024-03-04,Conti,Magazzino,"Cablaggio nuova postazione
+con presa a muro e patch panel",90
+2024-03-18,Conti,Sala server,"Sostituzione ventola, pulizia filtri",55
+2024-04-09,Bianchi,Amministrazione,"Aggiornamento sistema operativo, riavvio ""forzato""",35
+2024-05-14,Conti,Vendite,Configurazione nuova casella di posta,20

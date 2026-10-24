@@ -1,0 +1,11 @@
+codice,tipo,marca,modello,reparto,data_acquisto,stato
+PC-001,portatile,Lenovo,ThinkPad E14,Amministrazione,2022-03-14,in uso
+PC-002,portatile,Lenovo,ThinkPad E14,Amministrazione,2022-03-14,in uso
+PC-003,desktop,HP,EliteDesk 800,Magazzino,2021-09-02,in uso
+PC-004,portatile,Dell,Latitude 5420,Vendite,2023-01-20,in uso
+PC-005,portatile,Dell,Latitude 5420,Vendite,2023-01-20,in riparazione
+MON-001,monitor,Dell,P2422H,Amministrazione,2022-03-14,in uso
+MON-002,monitor,Dell,P2422H,Vendite,2023-01-20,in magazzino
+STP-001,stampante,Meridiana,MF-4200,Amministrazione,2024-02-08,in uso
+NAS-001,nas,Synology,DS923+,Sala server,2023-06-30,in uso
+SW-001,switch,Netgear,GS724T,Sala server,2020-11-05,da sostituire

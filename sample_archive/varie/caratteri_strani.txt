@@ -1,0 +1,12 @@
+﻿Qualità e perché: note su caratteri speciali​
+Data: 2024-09-11
+
+Questo file è un test per la normalizzazione. Contiene spazi non separabili, parole con zero-width space (ri​unione, pro​cedura), il soft­hyphen e un segno di campanello  in mezzo al testo.
+
+
+
+
+Virgolette “tipografiche” e apostrofi ’curvi’, trattini – e — lunghi, puntini… e simboli: € £ © ™ °.
+Emoji: 🚀 ✅ 📄. Altri alfabeti: Борщ, αβγ, 日本語のメモ.
+Tabulazioni	interne	e    spazi      ripetuti.
+Fine del documento: la parola chiave più cercata è riunione.
