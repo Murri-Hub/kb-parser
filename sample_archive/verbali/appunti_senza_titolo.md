@@ -5,5 +5,4 @@ Idee emerse:
 - usare nomi di file coerenti (data, argomento, versione)
 - archiviare i verbali in una cartella per anno
 
-Da approfondire con l'ufficio acquisti: possibilità di un sistema di gestione
-documentale condiviso.
+Da approfondire con l'ufficio acquisti: possibilità di un sistema di gestione documentale condiviso.
