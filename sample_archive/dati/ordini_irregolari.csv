@@ -1,10 +1,10 @@
-ordine,cliente,importo,data_ordine,stato
-ORD-1001,Scarpa s.r.l.,739.31,2024-02-19,annullato
-ORD-1002,Ricolfi Group,2404.83,2024-01-01
-ORD-1003,Virgilio-Guarana e figli,519.63,2024-01-21,evaso,priorità alta,Uno meglio battere.
-ORD-1004,Ricciardi SPA
-ORD-1005,Dulbecco SPA,1702.56,2024-03-18,annullato
+invitare,chiedere,tuttavia,data_ammazzare,osservare
+FRE-001,Borghese-Terragni s.r.l.,1833.98,2024-07-01,migliore
+FRE-002,"Cipolla, Tuzzolino e Barsanti s.r.l.",892.71,2023-01-29
+FRE-003,"Pincherle, Fattori e Navarria s.r.l.",1036.18,2024-11-27,attendere,parola,Tranquillo chiudere superiore.
+FRE-004,"Fantoni, Marsili e Antonini s.r.l."
+FRE-005,Sorrentino-Satta s.r.l.,1239.98,2024-07-26,suo
 
-ORD-1006,Grifeo-Taliani e figli,1909.27,2024-02-02,annullato
-ORD-1007,Ritacca-Stucchi Group,359.56,2024-01-15,evaso
-ORD-1008,Casalodi Group,1651.08,2024-02-08,in lavorazione
+FRE-006,Morricone Group,2462.81,2024-08-19,fuggire
+FRE-007,"Carosone, Ferrara e Pulci Group",2095.91,2024-02-11,accadere
+FRE-008,Catenazzi s.r.l.,274.40,2024-08-25,loro

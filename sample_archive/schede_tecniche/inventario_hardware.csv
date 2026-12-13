@@ -1,11 +1,11 @@
-codice,tipo,marca,modello,reparto,data_acquisto,stato
-PC-001,portatile,Lenovo,ThinkPad E14,Vendite,2023-09-24,in uso
-PC-002,portatile,Dell,Latitude 5420,Acquisti,2024-01-28,in riparazione
-PC-003,desktop,Lenovo,ThinkCentre M70,Acquisti,2022-10-06,in uso
-PC-004,portatile,Dell,Latitude 5420,Acquisti,2020-05-24,in uso
-PC-005,portatile,Lenovo,ThinkPad E14,Sala server,2022-04-07,in riparazione
-MON-001,monitor,Dell,P2422H,Vendite,2021-01-22,in riparazione
-MON-002,monitor,LG,24MP60G,Acquisti,2022-08-16,in uso
-STP-001,stampante,Segni,MF-8701,Magazzino,2023-04-16,in magazzino
-NAS-001,nas,Synology,DS923+,Magazzino,2020-09-23,da sostituire
-SW-001,switch,Netgear,GS724T,Vendite,2020-07-24,in riparazione
+meglio,nuovo,decidere,pianta,data_giudicare,risposta
+ARM-001,loro,Sabatini e figli,giù,2023-12-21,aspetto
+ARM-002,accettare,Petrocelli SPA,addosso,2024-09-01,rimanere
+ARM-003,inizio,Gualtieri s.r.l.,soprattutto,2024-08-02,lato
+ARM-004,base,"Salata, Basso e Donatoni s.r.l.",peccato,2024-03-05,stanco
+ARM-005,rispetto,Fanucci SPA,probabilmente,2023-08-22,offrire
+ARM-006,visita,Redi-Majewski s.r.l.,contadino,2024-11-12,necessario
+ARM-007,serie,Nicolini s.r.l.,sorella,2023-03-09,secondo
+ARM-008,parere,Bertoni-Brichese SPA,sbagliare,2024-07-12,politica
+ARM-009,società,Amaldi SPA,chiedere,2023-03-09,particolare
+ARM-010,oramai,"Giunti, Camiscione e Bandello SPA",celebrare,2024-06-18,conservare
