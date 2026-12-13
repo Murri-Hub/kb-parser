@@ -13,14 +13,14 @@ Nessuna dipendenza esterna: solo libreria standard di Python (≥ 3.9).
 ## Installazione
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/kb-parser.git
+git clone https://github.com/Murri-Hub/kb-parser.git
 cd kb-parser
 
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
 pip install -e .                   # installa il pacchetto e il comando `kb-parser`
-pip install -r requirements.txt    # solo per eseguire i test (pytest)
+pip install -r requirements.txt    # solo per i test (pytest) e per rigenerare l'archivio (faker)
 ```
 
 ## Uso rapido
@@ -202,10 +202,10 @@ Un esempio completo (un lettore `.json`) è nel notebook.
       "title": "Procedura di backup dei server aziendali",
       "source_format": "txt",
       "date": "2024-03-12",
-      "word_count": 184,
+      "word_count": 183,
       "excerpt": "Titolo: Procedura di backup ...",
       "content": "...",
-      "metadata": {"encoding": "utf-8", "size_bytes": 1201, "date_source": "content"}
+      "metadata": {"encoding": "utf-8", "size_bytes": 1213, "date_source": "content"}
     }
   ],
   "skipped": [
@@ -244,8 +244,36 @@ file scartati viene salvato e ricaricato insieme ai documenti.
 | `verbali/note_release_2024-07-02.md`        | data solo nel nome del file                                    | letto                  |
 
 Gli altri documenti sono casi "normali" (front matter, titolo da `#`, titolo dal nome del file, data
-in formati diversi, file con a capo Windows). Il generatore deterministico è
-`scripts/generate_sample_archive.py`: rilanciarlo ricrea gli stessi file.
+in formati diversi, file con a capo Windows).
+
+### Come viene generato
+
+Nessun file dell'archivio è scritto a mano: li produce `scripts/generate_sample_archive.py`.
+
+* **Documenti validi.** Ogni tipo (procedura, verbale, scheda tecnica, FAQ, inventario...) ha un
+  *modello* fisso, cioè lo scheletro con titoli e sezioni, riempito con dati di
+  [Faker](https://faker.readthedocs.io) in italiano: nomi di aziende e persone, date, numeri, frasi.
+  Le frasi di Faker sono parole italiane in ordine casuale: la struttura è realistica, il senso no.
+  I CSV si scrivono con il modulo `csv`, quindi le virgolette sono sempre corrette. Gli indirizzi
+  email usano il dominio `.example`, riservato agli esempi: non puntano a siti reali.
+* **Casi problematici.** Nascono *rovinando* un documento valido: si toglie la virgoletta di chiusura
+  a un CSV (virgolette non chiuse), si elimina il secondo `---` del front matter (blocco mai chiuso),
+  si salva un testo in Windows-1252, si accorciano o allungano alcune righe di un CSV (righe
+  irregolari), si inseriscono caratteri invisibili in un testo normale. Per questo restano
+  problematici con qualsiasi seme casuale: i test lo verificano su più semi.
+* **Rigenerare** è facoltativo: l'archivio nella repository è già pronto.
+
+  ```bash
+  pip install -r requirements.txt                              # installa anche Faker
+  python scripts/generate_sample_archive.py                    # riscrive sample_archive/
+  python scripts/generate_sample_archive.py -o altra_cartella --seed 7
+  ```
+
+  Il seme (`--seed`, predefinito 2024) rende il risultato ripetibile: con lo stesso seme **e la
+  stessa versione di Faker** i file sono identici. Con un'altra versione di Faker le parole possono
+  cambiare, quindi il riferimento è l'archivio già presente. Le date che i test usano per verificare
+  dove viene trovata la data (riga di intestazione, front matter, nome del file) sono costanti; le
+  altre sono casuali.
 
 ## Test
 
@@ -253,9 +281,11 @@ in formati diversi, file con a capo Windows). Il generatore deterministico è
 pytest
 ```
 
-63 test: funzioni di testo, modello, lettori (compreso il test "un quarto formato = una classe"),
-indice (ricerca, filtri, statistiche, salvataggio e ricarico), CLI e un controllo end-to-end
-sull'archivio di prova (15 elaborati, 8 scartati, motivazioni attese).
+72 test: funzioni di testo, modello, lettori (compreso il test "un quarto formato = una classe"),
+indice (ricerca, filtri, statistiche, salvataggio e ricarico), CLI, un controllo end-to-end
+sull'archivio di prova (15 elaborati, 8 scartati, motivazioni attese) e il generatore dell'archivio
+(ripetibilità, casi problematici con semi diversi). Questi ultimi richiedono Faker: senza, vengono
+saltati e ne restano 63.
 
 ## Notebook Colab
 

@@ -1,5 +1,7 @@
 # kb-parser has NO runtime dependencies: it only uses the Python standard library.
 # Install the package itself with:  pip install -e .
 #
-# Tooling needed only to run the test suite:
-pytest>=7.0
+# Development tools (NOT needed to use the parser):
+pytest>=7.0     # run the test suite
+faker>=20.0     # regenerate sample_archive with scripts/generate_sample_archive.py
+                # (the archive in the repository was generated with Faker 40.69.0)
