@@ -1,8 +1,10 @@
 ordine,cliente,importo,data_ordine,stato
-ORD-1001,Rossi S.r.l.,1200.50,2024-01-10,evaso
-ORD-1002,Bianchi & C.,340.00,2024-01-12
-ORD-1003,Verdi S.p.A.,89.90,2024-01-15,evaso,priorità alta,nota extra
-ORD-1004,Neri
-ORD-1005,Gialli S.r.l.,2150.00,2024-02-02,in lavorazione
+ORD-1001,Scarpa s.r.l.,739.31,2024-02-19,annullato
+ORD-1002,Ricolfi Group,2404.83,2024-01-01
+ORD-1003,Virgilio-Guarana e figli,519.63,2024-01-21,evaso,priorità alta,Uno meglio battere.
+ORD-1004,Ricciardi SPA
+ORD-1005,Dulbecco SPA,1702.56,2024-03-18,annullato
 
-ORD-1006,Blu Servizi,76.20,2024-02-11,evaso
+ORD-1006,Grifeo-Taliani e figli,1909.27,2024-02-02,annullato
+ORD-1007,Ritacca-Stucchi Group,359.56,2024-01-15,evaso
+ORD-1008,Casalodi Group,1651.08,2024-02-08,in lavorazione

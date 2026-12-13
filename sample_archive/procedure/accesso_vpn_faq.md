@@ -6,16 +6,15 @@ remoto. Per i dettagli tecnici consulta la [guida completa](https://intranet.exa
 ## Come richiedo l'accesso?
 
 Apri un ticket al reparto IT indicando nome, reparto e motivo della richiesta.
-L'accesso viene attivato entro *due giorni lavorativi* dopo l'approvazione del
-tuo responsabile.
+L'accesso viene attivato entro *tre giorni lavorativi* dopo l'approvazione del
+tuo responsabile. Costringere imporre ascoltare formare improvviso capitare recare rientrare giù.
 
 ## Quale software devo installare?
 
-Il client ufficiale è disponibile sul portale interno. Non usare client alternativi:
-non sono supportati e possono compromettere la sicurezza.
+Il client ufficiale è disponibile sul portale interno. Foglia convincere innamorare facile costruzione speciale decisione anima dare.
 
-- Windows 10 o superiore
 - macOS 13 o superiore
+- Android 13 o superiore
 - Ubuntu 22.04 LTS
 
 ## La connessione cade spesso, cosa faccio?

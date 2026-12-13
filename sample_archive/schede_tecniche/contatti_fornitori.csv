@@ -1,6 +1,7 @@
 ragione_sociale;referente;telefono;email;categoria;note
-Alfa Forniture S.r.l.;Giulia Marchetti;02 5550101;g.marchetti@alfa.example;cancelleria;consegna in 48 ore
-TecnoPiù S.p.A.;Davide Colombo;06 5550102;d.colombo@tecnopiu.example;informatica;sconto del 10% sopra 5.000 €
-Café Rapido;Chiara Fontana;011 5550103;c.fontana@caferapido.example;ristorazione;fornitura mensile caffè
-Elettra Impianti;Luca Gallo;051 5550104;l.gallo@elettra.example;manutenzione;intervento urgente h24
-Società Ünïversale;Anna Riva;045 5550105;a.riva@universale.example;pulizie;contratto annuale
+Baggio, Cannizzaro e Zacco e figli;Coluccio Zampa;06 5559519;coluccio.zampa@vercelloni.example;cancelleria;consegna in 48 ore
+Castiglione Group;Ilaria Medici;06 5550070;ilaria.medici@badoer.example;informatica;intervento urgente h24
+Foà e figli;Fiorenzo Binaghi;06 5555739;fiorenzo.binaghi@favata.example;informatica;consegna in 48 ore
+Mazzini-Lattuada s.r.l.;Romolo Fantozzi;06 5554656;romolo.fantozzi@rosmini.example;informatica;intervento urgente h24
+Salandra-Prodi e figli;Romana Gagliardi;051 5554319;romana.gagliardi@foscari.example;manutenzione;contratto annuale, più rinnovi
+Ferrucci-Errani Group;Ernesto Mazzacurati;045 5556797;ernesto.mazzacurati@santoro.example;informatica;consegna in 48 ore

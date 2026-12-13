@@ -1,4 +1,4 @@
-# Note di rilascio gestionale 2.3
+# Note di rilascio gestionale 4.2
 
 Questa versione introduce l'**esportazione in CSV** dei report e corregge alcuni
 errori nel calcolo dei totali.
@@ -12,12 +12,12 @@ errori nel calcolo dei totali.
 ## Correzioni
 
 - Corretto l'arrotondamento dell'IVA nelle fatture con più aliquote.
-- Risolto un blocco all'apertura dei report con più di 10.000 righe.
+- Risolto un blocco all'apertura dei report con più di 10000 righe.
 
 ## Aggiornamento
 
 ```bash
-./gestionale-upgrade --from 2.2 --to 2.3
+./gestionale-upgrade --from 4.1 --to 4.2
 ```
 
 Prima di aggiornare esegui un backup completo (vedi la procedura di backup).

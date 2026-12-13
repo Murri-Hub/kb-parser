@@ -1,8 +1,9 @@
 data_intervento,tecnico,reparto,descrizione,durata_minuti
-2024-02-05,Bianchi,Amministrazione,"Sostituzione toner, pulizia testine",25
-2024-02-19,Bianchi,Vendite,"Reinstallazione client VPN, verifica certificato",40
-2024-03-04,Conti,Magazzino,"Cablaggio nuova postazione
-con presa a muro e patch panel",90
-2024-03-18,Conti,Sala server,"Sostituzione ventola, pulizia filtri",55
-2024-04-09,Bianchi,Amministrazione,"Aggiornamento sistema operativo, riavvio ""forzato""",35
-2024-05-14,Conti,Vendite,Configurazione nuova casella di posta,20
+2024-02-18,Marenzio,Acquisti,Configurazione nuova casella di posta,90
+2024-04-03,Marenzio,Magazzino,Installazione aggiornamenti di sicurezza,25
+2024-05-12,Marenzio,Acquisti,"Cablaggio nuova postazione
+con presa a muro e patch panel",55
+2024-05-13,Platini,Amministrazione,"Sostituzione toner, pulizia testine",15
+2024-05-23,Marenzio,Amministrazione,"Aggiornamento sistema operativo, riavvio ""forzato""",40
+2024-05-26,Marenzio,Vendite,Sostituzione monitor,55
+2024-06-26,Marenzio,Acquisti,Pulizia dell'archivio temporaneo,20

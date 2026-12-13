@@ -1,11 +1,11 @@
 codice,tipo,marca,modello,reparto,data_acquisto,stato
-PC-001,portatile,Lenovo,ThinkPad E14,Amministrazione,2022-03-14,in uso
-PC-002,portatile,Lenovo,ThinkPad E14,Amministrazione,2022-03-14,in uso
-PC-003,desktop,HP,EliteDesk 800,Magazzino,2021-09-02,in uso
-PC-004,portatile,Dell,Latitude 5420,Vendite,2023-01-20,in uso
-PC-005,portatile,Dell,Latitude 5420,Vendite,2023-01-20,in riparazione
-MON-001,monitor,Dell,P2422H,Amministrazione,2022-03-14,in uso
-MON-002,monitor,Dell,P2422H,Vendite,2023-01-20,in magazzino
-STP-001,stampante,Meridiana,MF-4200,Amministrazione,2024-02-08,in uso
-NAS-001,nas,Synology,DS923+,Sala server,2023-06-30,in uso
-SW-001,switch,Netgear,GS724T,Sala server,2020-11-05,da sostituire
+PC-001,portatile,Lenovo,ThinkPad E14,Vendite,2023-09-24,in uso
+PC-002,portatile,Dell,Latitude 5420,Acquisti,2024-01-28,in riparazione
+PC-003,desktop,Lenovo,ThinkCentre M70,Acquisti,2022-10-06,in uso
+PC-004,portatile,Dell,Latitude 5420,Acquisti,2020-05-24,in uso
+PC-005,portatile,Lenovo,ThinkPad E14,Sala server,2022-04-07,in riparazione
+MON-001,monitor,Dell,P2422H,Vendite,2021-01-22,in riparazione
+MON-002,monitor,LG,24MP60G,Acquisti,2022-08-16,in uso
+STP-001,stampante,Segni,MF-8701,Magazzino,2023-04-16,in magazzino
+NAS-001,nas,Synology,DS923+,Magazzino,2020-09-23,da sostituire
+SW-001,switch,Netgear,GS724T,Vendite,2020-07-24,in riparazione

@@ -1,8 +1,8 @@
-Appunti presi durante il workshop sul riuso dei documenti.
+Appunti presi durante il workshop sul archiviazione digitale.
 
 Idee emerse:
-- creare un indice unico per tutti i documenti interni
-- usare nomi di file coerenti (data, argomento, versione)
+- affidare a una persona la cura dell'archivio
 - archiviare i verbali in una cartella per anno
+- eliminare le copie duplicate dei moduli
 
-Da approfondire con l'ufficio acquisti: possibilità di un sistema di gestione documentale condiviso.
+Da approfondire con l'ufficio acquisti: fornire avere scherzare dichiarare lei diventare minore interessare vero convincere.
