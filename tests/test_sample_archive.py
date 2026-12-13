@@ -1,8 +1,20 @@
-"""End-to-end checks against the archive shipped with the repository."""
+"""End-to-end checks against the archive shipped with the repository.
+
+The archive is generated (see ``scripts/generate_sample_archive.py``), so these
+tests never mention a word or a date of its documents: they check structure and
+properties, and take any word they need from the archive itself.
+"""
+
+import re
+import unicodedata
+from pathlib import Path
 
 import pytest
 
 from kb_parser import KnowledgeBase
+from kb_parser.text_utils import fold_text
+
+ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 @pytest.fixture(scope="module")
@@ -10,6 +22,18 @@ def kb(sample_archive):
     base = KnowledgeBase()
     base.ingest_directory(sample_archive)
     return base
+
+
+def document_starting_with(kb, prefix):
+    """The only document whose path starts with ``prefix`` (names containing a date vary)."""
+    matches = [doc for doc in kb if doc.path.startswith(prefix)]
+    assert len(matches) == 1
+    return matches[0]
+
+
+def a_word_of(text):
+    """The first word of at least four letters in ``text``."""
+    return re.search(r"[^\W\d_]{4,}", text).group()
 
 
 def test_counts(kb):
@@ -36,32 +60,57 @@ def test_every_problem_file_has_the_expected_reason(kb):
 
 def test_weird_characters_are_normalized(kb):
     doc = kb.get("varie/caratteri_strani.txt")
-    assert doc.title == "Qualità e perché: note su caratteri speciali"
     for bad in ("​", "\x07", " ", "­", "﻿", "\r"):
         assert bad not in doc.content
-    assert "riunione" in doc.content and "🚀" in doc.content
-    assert [h.document.path for h in kb.search("perche", scope="title")] == ["varie/caratteri_strani.txt"]
+    assert unicodedata.is_normalized("NFC", doc.content)
+    assert "🚀" in doc.content and "日本語のメモ" in doc.content
+
+    # an accent-insensitive search must find the document through one of its accented words
+    accented = next(w for w in doc.content.split()
+                    if fold_text(w).isascii() and fold_text(w) != w.casefold())
+    plain = re.sub(r"\W", "", fold_text(accented))
+    assert doc.path in [hit.document.path for hit in kb.search(plain, scope="content")]
 
 
-def test_long_file_is_handled_and_searchable_deep_inside(kb):
+def test_long_file_is_handled_and_searchable_to_the_end(kb):
     doc = kb.get("varie/manuale_operativo_lungo.txt")
     assert doc.word_count > 40_000
     assert len(doc.excerpt) < 250
     assert kb.statistics()["longest_documents"][0]["path"] == doc.path
-    assert [h.document.path for h in kb.search("valvola di sfiato secondaria")] == [doc.path]
+    last_word = re.sub(r"\W", "", fold_text(doc.content.split()[-1]))
+    assert doc.path in [hit.document.path for hit in kb.search(last_word, scope="content")]
 
 
 def test_fallback_encoding_and_irregular_csv_are_flagged(kb):
-    assert kb.get("schede_tecniche/scheda_stampante_reparto.txt").metadata["encoding"] == "cp1252"
-    assert "€" in kb.get("schede_tecniche/scheda_stampante_reparto.txt").content
-    assert kb.get("dati/ordini_irregolari.csv").metadata["irregular_rows"] == 3
+    printer = kb.get("schede_tecniche/scheda_stampante_reparto.txt")
+    assert printer.metadata["encoding"] == "cp1252" and printer.metadata["warnings"]
+    assert "€" in printer.content
+    orders = kb.get("dati/ordini_irregolari.csv")
+    assert orders.metadata["irregular_rows"] == 3 and orders.metadata["warnings"]
+    draft = kb.get("verbali/bozza_policy_smart_working.md")
+    assert "never closed" in draft.metadata["warnings"][0]
+    assert {d.path for d in kb if d.metadata.get("warnings")} == {printer.path, orders.path, draft.path}
 
 
-def test_dates_from_content_front_matter_and_filename(kb):
-    assert kb.get("procedure/backup_server.txt").date == "2024-03-12"
-    assert kb.get("procedure/linee_guida_sicurezza.md").date == "2024-01-15"
-    assert kb.get("verbali/note_release_2024-07-02.md").metadata["date_source"] == "filename"
-    assert kb.get("procedure/accesso_vpn_faq.md").date is None
+def test_dates_come_from_the_expected_place(kb):
+    for path in ("procedure/backup_server.txt", "procedure/linee_guida_sicurezza.md",
+                 "verbali/nota_ferie_estive.txt", "varie/caratteri_strani.txt",
+                 "dati/registro_interventi.csv", "schede_tecniche/inventario_hardware.csv"):
+        doc = kb.get(path)
+        assert doc.metadata["date_source"] == "content", path
+        assert ISO_DATE.fullmatch(doc.date), path
+
+    release = document_starting_with(kb, "verbali/note_release_")
+    assert release.metadata["date_source"] == "filename"
+    assert release.date == ISO_DATE.search(release.path).group()
+
+    minutes = document_starting_with(kb, "verbali/verbale_riunione_")
+    assert minutes.metadata["date_source"] == "content"
+    assert minutes.date == ISO_DATE.search(minutes.path).group()
+
+    for path in ("procedure/accesso_vpn_faq.md", "verbali/appunti_senza_titolo.md",
+                 "schede_tecniche/contatti_fornitori.csv"):
+        assert kb.get(path).date is None, path
 
 
 def test_save_reload_gives_identical_behaviour(kb, tmp_path):
@@ -69,4 +118,5 @@ def test_save_reload_gives_identical_behaviour(kb, tmp_path):
     loaded = KnowledgeBase.load(tmp_path / "index.json")
     assert loaded.documents == kb.documents
     assert loaded.skipped == kb.skipped
-    assert [h.document.path for h in loaded.search("vpn")] == [h.document.path for h in kb.search("vpn")]
+    word = a_word_of(kb.get("procedure/backup_server.txt").title)
+    assert [h.document.path for h in loaded.search(word)] == [h.document.path for h in kb.search(word)]

@@ -1,5 +1,9 @@
+import re
+from pathlib import Path
+
 import pytest
 
+from kb_parser import KnowledgeBase
 from kb_parser.cli import main
 
 
@@ -25,7 +29,9 @@ def test_list_filter_search_stats_skipped_show(built_index, capsys):
     assert "manuale_operativo_lungo" in capsys.readouterr().out.splitlines()[2]
     assert main(["filter", "csv", "-i", built_index]) == 0
     assert "4 document(s)" in capsys.readouterr().out
-    assert main(["search", "vpn", "-i", built_index, "--scope", "title"]) == 0
+    faq = KnowledgeBase.load(Path(built_index)).get("procedure/accesso_vpn_faq.md")
+    word = re.search(r"[^\W\d_]{4,}", faq.title).group()       # a word taken from the generated title
+    assert main(["search", word, "-i", built_index, "--scope", "title"]) == 0
     assert "accesso_vpn_faq.md" in capsys.readouterr().out
     assert main(["search", "zzzzzz", "-i", built_index]) == 0
     assert "No documents match" in capsys.readouterr().out
@@ -33,8 +39,9 @@ def test_list_filter_search_stats_skipped_show(built_index, capsys):
     assert "Documents by format" in capsys.readouterr().out
     assert main(["skipped", "-i", built_index]) == 0
     assert "varie/dump_corrotto.txt" in capsys.readouterr().out
+    backup = KnowledgeBase.load(Path(built_index)).get("procedure/backup_server.txt")
     assert main(["show", "procedure/backup_server.txt", "-i", built_index]) == 0
-    assert "Procedura di backup" in capsys.readouterr().out
+    assert backup.title in capsys.readouterr().out
 
 
 def test_errors_give_exit_code_1_and_a_message(built_index, tmp_path, capsys):

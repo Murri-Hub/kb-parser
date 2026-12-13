@@ -31,14 +31,19 @@ kb-parser build sample_archive
 
 # 2. Interroga l'indice (senza rifare il parsing)
 kb-parser list --sort words --reverse
-kb-parser search backup                       # in titolo e contenuto
-kb-parser search vpn --scope title            # solo nel titolo
-kb-parser search "valvola sfiato"             # più parole: devono esserci tutte
+kb-parser search persistente                  # in titolo e contenuto
+kb-parser search persistente --scope title    # solo nel titolo
+kb-parser search "certo lingua"               # più parole: devono esserci tutte
+kb-parser search universita                   # senza accento trova "università"
 kb-parser filter csv                          # solo un formato
 kb-parser stats
 kb-parser skipped                             # file scartati e motivazioni
 kb-parser show procedure/backup_server.txt    # un documento nel dettaglio
 ```
+
+L'archivio di prova è generato (vedi più sotto): le parole usate qui negli esempi sono quelle che
+contiene, e cambiano se lo rigeneri con un altro seme. Per cercare altro, guarda i titoli con
+`kb-parser list`.
 
 Equivalente senza installare il comando: `python -m kb_parser build sample_archive`.
 `kb-parser --help` e `kb-parser COMANDO --help` mostrano tutte le opzioni. L'indice predefinito è
@@ -73,13 +78,18 @@ Skipped files:
 ```
 
 ```text
-$ kb-parser search perche
-[  6] varie/caratteri_strani.txt  (txt)
-      Qualità e perché: note su caratteri speciali
-      Qualità e perché: note su caratteri speciali Data:...
+$ kb-parser search universita
+[ 41] varie/manuale_operativo_lungo.txt  (txt)
+      Modello proattiva statica
+      ...ligioso nave perché apparire soluzione. Università soffrire vento padrone bambin...
+[  3] varie/caratteri_strani.txt  (txt)
+      Help-desk sincronizzata esecutiva
+      ...esentare operazione accanto sacrificio. università “ ” ’ – — … € £ © ™ ° 🚀 ✅ 📄...
+
+2 result(s) for 'universita'
 ```
 
-La ricerca ignora maiuscole e accenti (`perche` trova `perché`).
+La ricerca ignora maiuscole e accenti (`universita` trova `Università` e `università`).
 
 ## Uso come libreria
 
@@ -91,7 +101,7 @@ kb = KnowledgeBase()
 report = kb.ingest_directory(Path("sample_archive"))
 print(report.format_summary())
 
-hits = kb.search("backup", scope="title")        # lista di SearchHit
+hits = kb.search("persistente", scope="title")   # lista di SearchHit
 docs = kb.filter_by_format("csv")                # lista di Document
 stats = kb.statistics(top=3)                     # dizionario
 
@@ -199,13 +209,13 @@ Un esempio completo (un lettore `.json`) è nel notebook.
   "documents": [
     {
       "path": "procedure/backup_server.txt",
-      "title": "Procedura di backup dei server aziendali",
+      "title": "Software fondamentale esplicita",
       "source_format": "txt",
-      "date": "2024-03-12",
-      "word_count": 183,
-      "excerpt": "Titolo: Procedura di backup ...",
+      "date": "2023-12-10",
+      "word_count": 129,
+      "excerpt": "Titolo: Software fondamentale esplicita Data: 10/12/2023 Aut...",
       "content": "...",
-      "metadata": {"encoding": "utf-8", "size_bytes": 1213, "date_source": "content"}
+      "metadata": {"encoding": "utf-8", "size_bytes": 1041, "date_source": "content"}
     }
   ],
   "skipped": [
@@ -221,7 +231,7 @@ file scartati viene salvato e ricaricato insieme ai documenti.
 
 ## L'archivio di prova
 
-`sample_archive/` contiene 23 file di una società fittizia: **15 documenti validi** (6 `.txt`,
+`sample_archive/` contiene 23 file generati: **15 documenti validi** (6 `.txt`,
 5 `.md`, 4 `.csv`) e **8 casi problematici**, scelti per mettere alla prova il parser.
 
 | File                                        | Caso limite                                                    | Esito                  |
@@ -235,32 +245,42 @@ file scartati viene salvato e ricaricato insieme ai documenti.
 | `varie/backup_vecchio.xyz`                  | estensione non prevista                                        | scartato (formato)     |
 | `varie/promemoria_senza_estensione`         | nessuna estensione                                             | scartato (formato)     |
 | `varie/caratteri_strani.txt`                | BOM, zero-width, NBSP, emoji, CJK, accento scomposto, CRLF     | letto e normalizzato   |
-| `varie/manuale_operativo_lungo.txt`         | ~45.000 parole (300 KB)                                        | letto, ricercabile     |
+| `varie/manuale_operativo_lungo.txt`         | ~49.000 parole (380 KB)                                        | letto, ricercabile     |
 | `schede_tecniche/scheda_stampante_reparto.txt` | codifica Windows-1252, non UTF-8                            | letto, con avviso      |
 | `dati/ordini_irregolari.csv`                | righe troppo corte/lunghe, riga vuota                          | letto, con avviso      |
 | `dati/registro_interventi.csv`              | virgolette doppie e a capo dentro un campo                     | letto                  |
 | `schede_tecniche/contatti_fornitori.csv`    | separatore `;` e accenti                                       | letto                  |
 | `verbali/bozza_policy_smart_working.md`     | front matter aperto e mai chiuso                               | letto, con avviso      |
-| `verbali/note_release_2024-07-02.md`        | data solo nel nome del file                                    | letto                  |
+| `verbali/note_release_<data>.md`            | data solo nel nome del file                                    | letto                  |
 
 Gli altri documenti sono casi "normali" (front matter, titolo da `#`, titolo dal nome del file, data
 in formati diversi, file con a capo Windows).
 
 ### Come viene generato
 
-Nessun file dell'archivio è scritto a mano: li produce `scripts/generate_sample_archive.py`.
+Nessun file dell'archivio è scritto a mano, nemmeno una frase: li produce
+`scripts/generate_sample_archive.py`, che non contiene testo di documenti.
 
-* **Documenti validi.** Ogni tipo (procedura, verbale, scheda tecnica, FAQ, inventario...) ha un
-  *modello* fisso, cioè lo scheletro con titoli e sezioni, riempito con dati di
-  [Faker](https://faker.readthedocs.io) in italiano: nomi di aziende e persone, date, numeri, frasi.
-  Le frasi di Faker sono parole italiane in ordine casuale: la struttura è realistica, il senso no.
-  I CSV si scrivono con il modulo `csv`, quindi le virgolette sono sempre corrette. Gli indirizzi
-  email usano il dominio `.example`, riservato agli esempi: non puntano a siti reali.
-* **Casi problematici.** Nascono *rovinando* un documento valido: si toglie la virgoletta di chiusura
+* **Una tabella di specifiche (`SPECS`).** Ogni riga descrive un file, non il suo contenuto: percorso,
+  formato, dove va la data (intestazione, front matter, nome del file, colonna di un CSV), codifica,
+  a capo ed eventuale difetto da applicare.
+* **Il contenuto è generato.** Titoli, paragrafi, elenchi, tabelle, nomi, aziende, numeri e date
+  vengono da [Faker](https://faker.readthedocs.io) in italiano. Per ogni formato un piccolo
+  *renderer* li scrive con la sintassi giusta: righe `Titolo:` e `Data:` per il testo, `#`, `**` e `|`
+  per Markdown, colonne e virgolette (con il modulo `csv`) per il CSV. Le parole sono italiane ma in
+  ordine casuale: la struttura dei documenti è realistica, il senso no. Gli indirizzi email usano il
+  dominio `.example`, riservato agli esempi: non puntano a siti reali.
+* **I casi problematici nascono rovinando un documento valido.** Si toglie la virgoletta di chiusura
   a un CSV (virgolette non chiuse), si elimina il secondo `---` del front matter (blocco mai chiuso),
   si salva un testo in Windows-1252, si accorciano o allungano alcune righe di un CSV (righe
   irregolari), si inseriscono caratteri invisibili in un testo normale. Per questo restano
-  problematici con qualsiasi seme casuale: i test lo verificano su più semi.
+  problematici con qualsiasi seme casuale.
+* **Un manifest.** `generate()` restituisce, per ogni file, cosa deve trovare il parser (titolo, data
+  e da dove viene) oppure perché il file va scartato. I test confrontano il parser con quel manifest
+  su più semi, senza nominare nessuna parola dei documenti.
+* **Cosa non è generato:** i nomi dei file (identificano i casi di prova, per esempio `vuoto.txt`) e
+  alcune costanti di sintassi, cioè le etichette `Titolo:` e `Data:`, i caratteri invisibili e un
+  campione di simboli e alfabeti.
 * **Rigenerare** è facoltativo: l'archivio nella repository è già pronto.
 
   ```bash
@@ -271,9 +291,9 @@ Nessun file dell'archivio è scritto a mano: li produce `scripts/generate_sample
 
   Il seme (`--seed`, predefinito 2024) rende il risultato ripetibile: con lo stesso seme **e la
   stessa versione di Faker** i file sono identici. Con un'altra versione di Faker le parole possono
-  cambiare, quindi il riferimento è l'archivio già presente. Le date che i test usano per verificare
-  dove viene trovata la data (riga di intestazione, front matter, nome del file) sono costanti; le
-  altre sono casuali.
+  cambiare, quindi il riferimento è l'archivio già presente. Due nomi di file contengono la data
+  generata (`verbale_riunione_<data>.txt`, `note_release_<data>.md`) e cambiano con il seme: se
+  rigeneri in una cartella già popolata, cancellala prima per non lasciare i file vecchi.
 
 ## Test
 
@@ -281,11 +301,11 @@ Nessun file dell'archivio è scritto a mano: li produce `scripts/generate_sample
 pytest
 ```
 
-72 test: funzioni di testo, modello, lettori (compreso il test "un quarto formato = una classe"),
+83 test: funzioni di testo, modello, lettori (compreso il test "un quarto formato = una classe"),
 indice (ricerca, filtri, statistiche, salvataggio e ricarico), CLI, un controllo end-to-end
 sull'archivio di prova (15 elaborati, 8 scartati, motivazioni attese) e il generatore dell'archivio
-(ripetibilità, casi problematici con semi diversi). Questi ultimi richiedono Faker: senza, vengono
-saltati e ne restano 63.
+(ripetibilità e confronto del parser con il manifest su quattro semi). Questi ultimi 20 richiedono
+Faker: senza, vengono saltati e ne restano 63.
 
 ## Notebook Colab
 
