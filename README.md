@@ -302,7 +302,7 @@ Il notebook `notebooks/kb_parser_demo.ipynb` clona questa repository, installa i
 esegue l'intero flusso: costruzione dell'indice, ricerche, filtri, statistiche, salvataggio e
 ricarico, errori, aggiunta di un formato.
 
-Link pubblico: **INSERIRE QUI IL LINK DEL NOTEBOOK COLAB**
+Link pubblico: **https://colab.research.google.com/drive/1rN4hq1Zra7gu9uJBK7KCOxe-8WlRs6ra?usp=sharing**
 
 ## Limiti noti
 
