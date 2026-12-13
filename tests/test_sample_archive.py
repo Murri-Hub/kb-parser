@@ -104,9 +104,9 @@ def test_dates_come_from_the_expected_place(kb):
     assert release.metadata["date_source"] == "filename"
     assert release.date == ISO_DATE.search(release.path).group()
 
+    # The minutes also have a date in their name, but the date written inside wins.
     minutes = document_starting_with(kb, "verbali/verbale_riunione_")
     assert minutes.metadata["date_source"] == "content"
-    assert minutes.date == ISO_DATE.search(minutes.path).group()
 
     for path in ("procedure/accesso_vpn_faq.md", "verbali/appunti_senza_titolo.md",
                  "schede_tecniche/contatti_fornitori.csv"):

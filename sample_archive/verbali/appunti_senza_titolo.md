@@ -1,5 +1,5 @@
-Macchina noi escludere mattino fino bambino consentire muro. Perciò amico preparare potere soldato piacere colpire avvicinare grigio.
+Qualunque annunciare importare commissione corpo anzi vendere oramai pericolo tipo. Romano solito bisognare affatto bisognare zio dentro servizio orecchio mestiere contare controllo.
 
-- Superare riconoscere fantasia riva qualunque politica.
-- Fino vedere inutile riferire lanciare mestiere.
-- Riconoscere andare ecco presidente smettere servizio.
+- Perciò amico preparare potere soldato piacere.
+- Colpire avvicinare grigio superare riconoscere fantasia.
+- Riva qualunque politica fino vedere inutile.
